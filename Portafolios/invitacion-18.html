@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fernando Alonso — 18 Años</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Montserrat:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --gold: #C9A84C;
+      --gold-light: #E8C96A;
+      --dark: #0A0A0A;
+      --dark2: #111111;
+      --dark3: #1a1a1a;
+      --cream: #F5EDD6;
+      --cream2: #EFE4C4;
+      --white: #FFFFFF;
+      --text-muted: #888;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--dark);
+      color: var(--cream);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* SPLASH */
+    .splash {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: var(--dark);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    .splash.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .splash-number {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(6rem, 20vw, 12rem);
+      color: transparent;
+      -webkit-text-stroke: 1px var(--gold);
+      line-height: 1;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: .6
+      }
+
+      50% {
+        opacity: 1
+      }
+    }
+
+    .splash-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .splash-btn {
+      margin-top: 2rem;
+      padding: 1rem 3rem;
+      border: 1px solid var(--gold);
+      background: transparent;
+      color: var(--gold);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .splash-btn:hover {
+      background: var(--gold);
+      color: var(--dark);
+    }
+
+    /* ORNAMENTOS */
+    .ornament {
+      text-align: center;
+      color: var(--gold);
+      font-size: 1.2rem;
+      letter-spacing: 0.5em;
+      margin: 1rem 0;
+      opacity: 0.7;
+    }
+
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: var(--gold);
+      margin: 1.5rem auto;
+      opacity: 0.5;
+    }
+
+    .divider-long {
+      width: 120px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin: 2rem auto;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+      background: radial-gradient(ellipse at 50% 0%, #1a1200 0%, var(--dark) 70%);
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 50%, rgba(201, 168, 76, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 50%, rgba(201, 168, 76, 0.05) 0%, transparent 50%);
+    }
+
+    .hero-age {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(5rem, 25vw, 14rem);
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(201, 168, 76, 0.3);
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      line-height: 1;
+      user-select: none;
+      z-index: 0;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.5rem, 10vw, 5rem);
+      color: var(--cream);
+      line-height: 1.1;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-name em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .hero-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem;
+      letter-spacing: 0.3em;
+      color: var(--gold-light);
+      margin: 1.5rem 0;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0.5;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translateX(-50%) translateY(0)
+      }
+
+      50% {
+        transform: translateX(-50%) translateY(6px)
+      }
+    }
+
+    .scroll-hint span {
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+    }
+
+    /* SECCIONES */
+    section {
+      padding: 5rem 1.5rem;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .section-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-align: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 6vw, 2.8rem);
+      text-align: center;
+      color: var(--cream);
+      margin-bottom: 2rem;
+    }
+
+    .section-title em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    /* FOTO */
+    .photo-frame {
+      position: relative;
+      width: 220px;
+      height: 280px;
+      margin: 2rem auto;
+    }
+
+    .photo-frame::before {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border: 1px solid var(--gold);
+      opacity: 0.3;
+    }
+
+    .photo-frame::after {
+      content: '';
+      position: absolute;
+      inset: -15px;
+      border: 1px solid var(--gold);
+      opacity: 0.15;
+    }
+
+    .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      background: var(--dark3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      color: var(--text-muted);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+    }
+
+    .photo-placeholder .icon {
+      font-size: 2rem;
+      opacity: 0.3;
+    }
+
+    /* COUNTDOWN */
+    .countdown-wrap {
+      background: var(--dark3);
+      border: 1px solid rgba(201, 168, 76, 0.2);
+      padding: 2.5rem 1rem;
+      text-align: center;
+    }
+
+    .countdown-grid {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .countdown-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .countdown-num {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 8vw, 3rem);
+      color: var(--gold);
+      line-height: 1;
+      min-width: 2ch;
+    }
+
+    .countdown-label {
+      font-size: 0.55rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .countdown-sep {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--gold);
+      opacity: 0.3;
+      align-self: flex-start;
+      padding-top: 0.3rem;
+    }
+
+    /* DETALLES */
+    .detail-card {
+      border: 1px solid rgba(201, 168, 76, 0.2);
+      padding: 2rem;
+      margin-bottom: 1rem;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .detail-icon {
+      font-size: 2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .detail-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      color: var(--gold);
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+    }
+
+    .detail-text {
+      font-size: 0.85rem;
+      color: var(--cream2);
+      line-height: 1.8;
+    }
+
+    .detail-link {
+      display: inline-block;
+      margin-top: 0.8rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(201, 168, 76, 0.3);
+      padding-bottom: 2px;
+    }
+
+    /* ITINERARIO */
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0.5rem;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--gold), transparent);
+      opacity: 0.3;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 0 0 2rem 1.5rem;
+    }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -0.35rem;
+      top: 0.4rem;
+      width: 8px;
+      height: 8px;
+      border: 1px solid var(--gold);
+      background: var(--dark);
+      transform: rotate(45deg);
+    }
+
+    .timeline-time {
+      font-size: 0.65rem;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      text-transform: uppercase;
+      margin-bottom: 0.3rem;
+    }
+
+    .timeline-event {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--cream);
+    }
+
+    /* DRESS CODE */
+    .dress-card {
+      border: 1px solid rgba(201, 168, 76, 0.2);
+      padding: 2rem;
+      text-align: center;
+      background: linear-gradient(135deg, rgba(201, 168, 76, 0.05) 0%, transparent 100%);
+    }
+
+    .dress-code-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.5rem;
+    }
+
+    .dress-code-value {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--cream);
+      margin-bottom: 0.5rem;
+    }
+
+    .dress-code-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* MENSAJE */
+    .message-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .message-form textarea {
+      background: var(--dark3);
+      border: 1px solid rgba(201, 168, 76, 0.2);
+      color: var(--cream);
+      padding: 1rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      resize: none;
+      height: 120px;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .message-form textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .message-form input {
+      background: var(--dark3);
+      border: 1px solid rgba(201, 168, 76, 0.2);
+      color: var(--cream);
+      padding: 0.8rem 1rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    .message-form input:focus {
+      border-color: var(--gold);
+    }
+
+    .message-form input::placeholder,
+    .message-form textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    /* RSVP */
+    .rsvp-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .rsvp-form input,
+    .rsvp-form select {
+      background: var(--dark3);
+      border: 1px solid rgba(201, 168, 76, 0.2);
+      color: var(--cream);
+      padding: 0.9rem 1rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      outline: none;
+      appearance: none;
+      transition: border-color 0.3s;
+    }
+
+    .rsvp-form input:focus,
+    .rsvp-form select:focus {
+      border-color: var(--gold);
+    }
+
+    .rsvp-form select option {
+      background: var(--dark3);
+    }
+
+    /* BOTONES */
+    .btn-gold {
+      background: var(--gold);
+      color: var(--dark);
+      border: none;
+      padding: 1rem 2rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      cursor: pointer;
+      width: 100%;
+      transition: all 0.3s;
+    }
+
+    .btn-gold:hover {
+      background: var(--gold-light);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: 0.9rem 2rem;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      cursor: pointer;
+      width: 100%;
+      transition: all 0.3s;
+      text-decoration: none;
+      display: block;
+      text-align: center;
+    }
+
+    .btn-outline:hover {
+      background: var(--gold);
+      color: var(--dark);
+    }
+
+    .success-msg {
+      display: none;
+      text-align: center;
+      color: var(--gold);
+      font-size: 0.85rem;
+      letter-spacing: 0.2em;
+      padding: 1rem;
+      border: 1px solid rgba(201, 168, 76, 0.3);
+    }
+
+    /* FOOTER */
+    .footer-section {
+      padding: 4rem 1.5rem;
+      text-align: center;
+      background: radial-gradient(ellipse at 50% 100%, #1a1200 0%, var(--dark) 70%);
+    }
+
+    .footer-monogram {
+      font-family: 'Playfair Display', serif;
+      font-size: 4rem;
+      color: transparent;
+      -webkit-text-stroke: 1px var(--gold);
+      opacity: 0.4;
+      margin-bottom: 1rem;
+    }
+
+    .footer-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--text-muted);
+      font-style: italic;
+      max-width: 300px;
+      margin: 0 auto 1.5rem;
+      line-height: 1.8;
+    }
+
+    .footer-date {
+      font-size: 0.65rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0.6;
+    }
+
+    /* ANIMACIONES ENTRADA */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* MUSIC BADGE */
+    .music-badge {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--dark3);
+      border: 1px solid rgba(201, 168, 76, 0.3);
+      padding: 0.6rem 1rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+    }
+
+    .music-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+      animation: blink 1s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0.2
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- SPLASH -->
+  <div class="splash" id="splash">
+    <div class="splash-number">18</div>
+    <div class="splash-sub">Fernando Alonso</div>
+    <button class="splash-btn" onclick="openInvitation()">✉ Abrir Invitación</button>
+  </div>
+
+  <!-- MUSIC BADGE -->
+  <div class="music-badge">
+    <div class="music-dot"></div>
+    🎵 Con música
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-age">18</div>
+    <div class="hero-content fade-in">
+      <div class="hero-label">¡Es mi fiesta!</div>
+      <h1 class="hero-name">Fernando<br><em>Alonso</em></h1>
+      <div class="hero-date">2 0 · 0 6 · 2 0 2 5</div>
+      <div class="ornament">✦ ✦ ✦</div>
+      <div
+        style="font-family:'Cormorant Garamond',serif; font-size:1.1rem; color:var(--text-muted); font-style:italic;">
+        Dieciocho años de vida que merecen celebrarse
+      </div>
+    </div>
+    <div class="scroll-hint">
+      <svg width="20" height="30" viewBox="0 0 20 30" fill="none">
+        <rect x="7" y="1" width="6" height="14" rx="3" stroke="#C9A84C" stroke-width="1" />
+        <circle cx="10" cy="6" r="2" fill="#C9A84C" opacity="0.5">
+          <animate attributeName="cy" values="4;9;4" dur="1.5s" repeatCount="indefinite" />
+        </circle>
+      </svg>
+      <span>Desliza</span>
+    </div>
+  </section>
+
+  <!-- FOTO -->
+  <section class="fade-in">
+    <div class="section-label">El protagonista</div>
+    <h2 class="section-title">Fernando <em>Alonso</em></h2>
+    <div class="photo-frame">
+      <div class="photo-placeholder">
+        <span class="icon">📸</span>
+        <span>Tu foto aquí</span>
+      </div>
+    </div>
+    <div class="divider-long"></div>
+    <p
+      style="text-align:center; font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-style:italic; color:var(--text-muted); line-height:1.8;">
+      "La vida comienza a los 18. Gracias por acompañarme<br>en este nuevo capítulo."
+    </p>
+  </section>
+
+  <!-- COUNTDOWN -->
+  <section class="fade-in">
+    <div class="countdown-wrap">
+      <div class="section-label">Faltan</div>
+      <h2 class="section-title" style="margin-bottom:0;">Para el <em>Gran Día</em></h2>
+      <div class="countdown-grid">
+        <div class="countdown-item">
+          <div class="countdown-num" id="days">--</div>
+          <div class="countdown-label">Días</div>
+        </div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-item">
+          <div class="countdown-num" id="hours">--</div>
+          <div class="countdown-label">Horas</div>
+        </div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-item">
+          <div class="countdown-num" id="minutes">--</div>
+          <div class="countdown-label">Min</div>
+        </div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-item">
+          <div class="countdown-num" id="seconds">--</div>
+          <div class="countdown-label">Seg</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DETALLES -->
+  <section class="fade-in">
+    <div class="section-label">Te esperamos en</div>
+    <h2 class="section-title">Detalles del <em>Evento</em></h2>
+    <div class="detail-card">
+      <div class="detail-icon">🎉</div>
+      <div class="detail-title">Fiesta de 18 Años</div>
+      <div class="detail-text">
+        <strong style="color:var(--cream);">Fecha:</strong> Viernes 20 de Junio, 2025<br>
+        <strong style="color:var(--cream);">Hora:</strong> 8:00 p.m.<br>
+        <strong style="color:var(--cream);">Lugar:</strong> Salón Imperial<br>
+        Lima, Perú
+      </div>
+      <a href="https://maps.google.com" class="detail-link">📍 Ver mapa</a>
+    </div>
+  </section>
+
+  <!-- ITINERARIO -->
+  <section class="fade-in">
+    <div class="section-label">La noche</div>
+    <h2 class="section-title">Itinerario <em>de la Noche</em></h2>
+    <div class="divider"></div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-time">8:00 p.m.</div>
+        <div class="timeline-event">Recepción de invitados</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">9:00 p.m.</div>
+        <div class="timeline-event">Ingreso del cumpleañero</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">9:30 p.m.</div>
+        <div class="timeline-event">Vals & Brindis</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">10:00 p.m.</div>
+        <div class="timeline-event">Cena</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">11:00 p.m.</div>
+        <div class="timeline-event">¡A bailar toda la noche!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DRESS CODE -->
+  <section class="fade-in">
+    <div class="dress-card">
+      <div class="dress-code-label">Vestimenta</div>
+      <div class="dress-code-value">Elegante Casual</div>
+      <div class="divider"></div>
+      <div class="dress-code-note">Ven listo para disfrutar y celebrar 🎊</div>
+    </div>
+  </section>
+
+  <!-- BUZÓN DE DESEOS -->
+  <section class="fade-in">
+    <div class="section-label">Tus palabras importan</div>
+    <h2 class="section-title">Buzón de <em>Deseos</em></h2>
+    <p style="text-align:center; font-size:0.85rem; color:var(--text-muted); margin-bottom:2rem; line-height:1.8;">
+      Déjame un mensaje que guardaré para siempre 💛
+    </p>
+    <div class="message-form">
+      <input type="text" placeholder="Tu nombre">
+      <textarea placeholder="Escribe tu mensaje o deseo..."></textarea>
+      <button class="btn-gold" onclick="sendMessage()">Enviar mensaje ✉</button>
+      <div class="success-msg" id="msgSuccess">✨ ¡Gracias! Tu mensaje llegó a mi corazón.</div>
+    </div>
+  </section>
+
+  <!-- CONFIRMACIÓN -->
+  <section class="fade-in">
+    <div class="section-label">Tu presencia es importante</div>
+    <h2 class="section-title">Confirmar <em>Asistencia</em></h2>
+    <p style="text-align:center; font-size:0.85rem; color:var(--text-muted); margin-bottom:2rem; line-height:1.8;">
+      Por favor confirma antes del <strong style="color:var(--gold);">10 de Junio, 2025</strong>
+    </p>
+    <div class="rsvp-form">
+      <input type="text" placeholder="Tu nombre completo">
+      <select>
+        <option value="" disabled selected>¿Asistirás? *</option>
+        <option>✅ Sí, asistiré con mucho gusto</option>
+        <option>❌ Lamentablemente no podré asistir</option>
+      </select>
+      <select>
+        <option value="" disabled selected>Número de invitados *</option>
+        <option>Solo yo (1 persona)</option>
+        <option>2 personas</option>
+        <option>3 personas</option>
+      </select>
+      <button class="btn-gold" onclick="sendRSVP()">Confirmar Asistencia 💌</button>
+      <div class="success-msg" id="rsvpSuccess">✨ ¡Gracias! Hemos recibido tu confirmación.</div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <div class="footer-section fade-in">
+    <div class="footer-monogram">FA</div>
+    <div class="footer-text">
+      Nos vemos en la mejor fiesta del año.
+      ¡Te espero con mucho cariño!
+    </div>
+    <div class="divider-long"></div>
+    <div class="footer-date">2 0 · 0 6 · 2 0 2 5 &nbsp;·&nbsp; L I M A , P E R Ú</div>
+  </div>
+
+  <script>
+    function openInvitation() {
+      document.getElementById('splash').classList.add('hidden');
+    }
+
+    // Countdown — ajusta la fecha aquí
+    const eventDate = new Date('2025-06-20T20:00:00');
+    function updateCountdown() {
+      const now = new Date();
+      const diff = eventDate - now;
+      if (diff <= 0) {
+        document.getElementById('days').textContent = '00';
+        document.getElementById('hours').textContent = '00';
+        document.getElementById('minutes').textContent = '00';
+        document.getElementById('seconds').textContent = '00';
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('days').textContent = String(d).padStart(2, '0');
+      document.getElementById('hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Fade in scroll
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); } });
+    }, { threshold: 0.15 });
+    fadeEls.forEach(el => observer.observe(el));
+
+    function sendMessage() {
+      document.getElementById('msgSuccess').style.display = 'block';
+    }
+    function sendRSVP() {
+      document.getElementById('rsvpSuccess').style.display = 'block';
+    }
+  </script>
+</body>
+
+</html>

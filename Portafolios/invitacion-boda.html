@@ -1,0 +1,1490 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alexander & Iris — 06·02·2027</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@200;300;400&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f5efe6;
+      --warm-white: #fdf8f2;
+      --beige: #e8d9c4;
+      --sand: #d4b896;
+      --brown: #8b6340;
+      --dark-brown: #4a3220;
+      --copper: #b87d4b;
+      --text: #3d2b1a;
+      --text-light: #7a5c3f;
+      --sage: #8a9e7e;
+      --sage-light: #b5c4ab;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--cream);
+      color: var(--text);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ---- NOISE TEXTURE OVERLAY ---- */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none;
+      z-index: 1000;
+      opacity: 0.5;
+    }
+
+    /* ---- DECORATIVE LINES ---- */
+    .ornament {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      justify-content: center;
+      margin: 16px 0;
+    }
+
+    .ornament::before,
+    .ornament::after {
+      content: '';
+      flex: 1;
+      max-width: 80px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--sand), transparent);
+    }
+
+    .ornament span {
+      color: var(--copper);
+      font-size: 14px;
+      letter-spacing: 3px;
+    }
+
+    /* ---- SECTIONS ---- */
+    section {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 60px 32px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ---- HERO ---- */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 32px;
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(184, 125, 75, 0.12) 0%, transparent 60%),
+        var(--warm-white);
+      opacity: 1;
+      transform: none;
+    }
+
+    .hero-top-leaf {
+      width: 100%;
+      max-width: 320px;
+      margin-bottom: 24px;
+    }
+
+    .announces {
+      font-family: 'Jost', sans-serif;
+      font-weight: 200;
+      font-size: 11px;
+      letter-spacing: 6px;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 20px;
+    }
+
+    .names-hero {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(44px, 12vw, 68px);
+      color: var(--dark-brown);
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .names-hero .ampersand {
+      display: block;
+      font-size: clamp(22px, 6vw, 32px);
+      color: var(--copper);
+      font-style: normal;
+      margin: 4px 0;
+    }
+
+    .hero-date {
+      font-family: 'Jost', sans-serif;
+      font-weight: 200;
+      font-size: 13px;
+      letter-spacing: 8px;
+      color: var(--text-light);
+      margin: 24px 0 32px;
+      text-transform: uppercase;
+    }
+
+    /* Photo placeholder */
+    .photo-frame {
+      position: relative;
+      width: 260px;
+      height: 320px;
+      margin: 0 auto 16px;
+    }
+
+    .photo-frame::before {
+      content: '';
+      position: absolute;
+      inset: -8px;
+      border: 1px solid var(--sand);
+      border-radius: 2px;
+      z-index: 0;
+    }
+
+    .photo-frame::after {
+      content: '';
+      position: absolute;
+      inset: -16px;
+      border: 1px solid var(--beige);
+      border-radius: 2px;
+      z-index: 0;
+    }
+
+    .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, var(--beige) 0%, var(--sand) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border-radius: 2px;
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .photo-placeholder svg {
+      opacity: 0.4;
+      margin-bottom: 12px;
+    }
+
+    .photo-placeholder span {
+      font-size: 11px;
+      letter-spacing: 2px;
+      color: var(--brown);
+      text-transform: uppercase;
+      opacity: 0.7;
+    }
+
+    /* Music player */
+    .music-player {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    .music-hint {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--text-light);
+      text-transform: uppercase;
+    }
+
+    .play-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1.5px solid var(--copper);
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: var(--copper);
+    }
+
+    .play-btn:hover {
+      background: var(--copper);
+      color: white;
+      transform: scale(1.05);
+    }
+
+    .song-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 14px;
+      color: var(--text-light);
+    }
+
+    /* ---- TYPOGRAPHY ---- */
+    h2 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(28px, 7vw, 38px);
+      color: var(--dark-brown);
+      text-align: center;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    h3 {
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      font-size: 11px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--copper);
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--text-light);
+      text-align: center;
+    }
+
+    /* ---- QUOTE ---- */
+    .quote-section {
+      background: var(--dark-brown);
+      color: var(--cream);
+      padding: 60px 40px;
+      max-width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quote-section::before {
+      content: '"';
+      position: absolute;
+      top: -20px;
+      left: 20px;
+      font-family: 'Playfair Display', serif;
+      font-size: 200px;
+      color: rgba(255, 255, 255, 0.04);
+      line-height: 1;
+    }
+
+    .quote-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: clamp(18px, 5vw, 24px);
+      line-height: 1.7;
+      color: var(--beige);
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .quote-ref {
+      font-family: 'Jost', sans-serif;
+      font-weight: 200;
+      font-size: 11px;
+      letter-spacing: 4px;
+      color: var(--sand);
+      text-align: center;
+      margin-top: 16px;
+      text-transform: uppercase;
+    }
+
+    /* ---- FAMILY ---- */
+    .family-block {
+      margin: 24px 0 8px;
+      text-align: center;
+    }
+
+    .family-label {
+      font-size: 10px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--copper);
+      margin-bottom: 8px;
+      font-weight: 400;
+    }
+
+    .family-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      color: var(--dark-brown);
+      line-height: 1.8;
+    }
+
+    .family-divider {
+      width: 40px;
+      height: 1px;
+      background: var(--sand);
+      margin: 20px auto;
+    }
+
+    /* ---- COUNTDOWN ---- */
+    .countdown-wrap {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin: 32px 0;
+    }
+
+    .count-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .count-num {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 8vw, 48px);
+      color: var(--dark-brown);
+      line-height: 1;
+      min-width: 60px;
+      text-align: center;
+    }
+
+    .count-label {
+      font-size: 9px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--text-light);
+    }
+
+    .count-sep {
+      font-size: 32px;
+      color: var(--sand);
+      align-self: flex-start;
+      margin-top: 8px;
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* ---- EVENT CARD ---- */
+    .event-card {
+      background: var(--warm-white);
+      border: 1px solid var(--beige);
+      border-radius: 4px;
+      padding: 32px 24px;
+      text-align: center;
+      margin: 24px 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .event-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(to right, var(--sand), var(--copper), var(--sand));
+    }
+
+    .event-icon {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .event-name {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 22px;
+      color: var(--dark-brown);
+      margin-bottom: 16px;
+    }
+
+    .event-detail {
+      font-size: 13px;
+      letter-spacing: 1px;
+      color: var(--text-light);
+      margin: 6px 0;
+      line-height: 1.6;
+    }
+
+    .event-detail strong {
+      color: var(--brown);
+      font-weight: 400;
+    }
+
+    .map-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 16px;
+      padding: 10px 24px;
+      border: 1px solid var(--copper);
+      border-radius: 40px;
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--copper);
+      transition: all 0.3s ease;
+      background: transparent;
+      cursor: pointer;
+    }
+
+    .map-btn:hover {
+      background: var(--copper);
+      color: white;
+    }
+
+    /* ---- ITINERARY ---- */
+    .timeline {
+      position: relative;
+      padding: 0 0 0 32px;
+      margin: 32px 0;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 8px;
+      top: 8px;
+      bottom: 8px;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--sand), var(--sand), transparent);
+    }
+
+    .tl-item {
+      position: relative;
+      padding: 0 0 28px 20px;
+    }
+
+    .tl-item::before {
+      content: '';
+      position: absolute;
+      left: -24px;
+      top: 5px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--copper);
+      border: 2px solid var(--cream);
+      box-shadow: 0 0 0 1px var(--copper);
+    }
+
+    .tl-time {
+      font-size: 11px;
+      letter-spacing: 3px;
+      color: var(--copper);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .tl-event {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 18px;
+      color: var(--dark-brown);
+    }
+
+    /* ---- DRESS CODE ---- */
+    .dress-code-box {
+      background: linear-gradient(135deg, var(--warm-white), var(--beige));
+      border-radius: 4px;
+      padding: 32px 24px;
+      text-align: center;
+      margin: 24px 0;
+      border: 1px solid var(--beige);
+    }
+
+    .dress-code-title {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 28px;
+      color: var(--dark-brown);
+      margin-bottom: 8px;
+    }
+
+    .dress-code-sub {
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--copper);
+      margin-bottom: 16px;
+    }
+
+    .dress-note {
+      font-size: 13px;
+      color: var(--text-light);
+      font-style: italic;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 16px;
+    }
+
+    .color-palette {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 16px 0;
+    }
+
+    .swatch {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.6);
+    }
+
+    /* ---- GIFTS ---- */
+    .gift-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 24px 0;
+    }
+
+    .gift-card {
+      background: var(--warm-white);
+      border: 1px solid var(--beige);
+      border-radius: 4px;
+      padding: 24px 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .gift-card:hover {
+      border-color: var(--copper);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(139, 99, 64, 0.12);
+    }
+
+    .gift-card-icon {
+      font-size: 28px;
+      margin-bottom: 10px;
+    }
+
+    .gift-card-title {
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--brown);
+    }
+
+    /* ---- WISHES ---- */
+    .wishes-form {
+      margin: 24px 0;
+    }
+
+    .wishes-form textarea,
+    .wishes-form input {
+      width: 100%;
+      padding: 14px 16px;
+      background: var(--warm-white);
+      border: 1px solid var(--beige);
+      border-radius: 4px;
+      font-family: 'Jost', sans-serif;
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--text);
+      resize: none;
+      transition: border-color 0.3s;
+      margin-bottom: 12px;
+    }
+
+    .wishes-form textarea:focus,
+    .wishes-form input:focus {
+      outline: none;
+      border-color: var(--copper);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 14px;
+      background: var(--dark-brown);
+      color: var(--cream);
+      border: none;
+      border-radius: 4px;
+      font-family: 'Jost', sans-serif;
+      font-size: 11px;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .submit-btn:hover {
+      background: var(--copper);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .form-success {
+      display: none;
+      text-align: center;
+      padding: 24px;
+      background: var(--warm-white);
+      border: 1px solid var(--sage-light);
+      border-radius: 4px;
+      color: var(--sage);
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 18px;
+    }
+
+    /* ---- CONFIRMATION ---- */
+    .confirm-section {
+      background: var(--warm-white);
+    }
+
+    .confirm-form {
+      margin: 24px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .confirm-form input,
+    .confirm-form select {
+      width: 100%;
+      padding: 14px 16px;
+      background: var(--cream);
+      border: 1px solid var(--beige);
+      border-radius: 4px;
+      font-family: 'Jost', sans-serif;
+      font-size: 14px;
+      font-weight: 300;
+      color: var(--text);
+      transition: border-color 0.3s;
+    }
+
+    .confirm-form input:focus,
+    .confirm-form select:focus {
+      outline: none;
+      border-color: var(--copper);
+    }
+
+    .confirm-form select {
+      -webkit-appearance: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238b6340' stroke-width='1.5' fill='none'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      padding-right: 40px;
+    }
+
+    .deadline-note {
+      font-size: 12px;
+      color: var(--text-light);
+      text-align: center;
+      font-style: italic;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+    }
+
+    /* ---- NO KIDS ---- */
+    .no-kids-box {
+      background: var(--dark-brown);
+      color: var(--cream);
+      border-radius: 4px;
+      padding: 28px 24px;
+      text-align: center;
+      margin: 16px 0;
+    }
+
+    .no-kids-box h4 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 22px;
+      margin-bottom: 8px;
+      color: var(--sand);
+    }
+
+    .no-kids-box p {
+      color: var(--beige);
+      font-size: 13px;
+    }
+
+    /* ---- FOOTER ---- */
+    #footer {
+      background: var(--dark-brown);
+      color: var(--cream);
+      text-align: center;
+      padding: 60px 32px;
+      max-width: 100%;
+      opacity: 1;
+      transform: none;
+    }
+
+    .footer-monogram {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 48px;
+      color: var(--sand);
+      margin-bottom: 8px;
+    }
+
+    .footer-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 17px;
+      color: var(--beige);
+      margin-bottom: 24px;
+    }
+
+    .footer-date {
+      font-size: 10px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: var(--sand);
+    }
+
+    /* ---- LEAF SVG DECORATIONS ---- */
+    .leaf-divider {
+      text-align: center;
+      margin: 8px 0;
+      opacity: 0.6;
+    }
+
+    /* ---- SECTION BG VARIANTS ---- */
+    .section-alt {
+      background: var(--warm-white);
+    }
+
+    .section-cream {
+      background: var(--cream);
+    }
+
+    /* ---- MODAL ---- */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(74, 50, 32, 0.7);
+      z-index: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+      padding: 20px;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal {
+      background: var(--warm-white);
+      border-radius: 4px;
+      padding: 40px 32px;
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+      transform: translateY(20px);
+      transition: transform 0.3s;
+    }
+
+    .modal-overlay.active .modal {
+      transform: translateY(0);
+    }
+
+    .modal h3 {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 24px;
+      color: var(--dark-brown);
+      margin-bottom: 16px;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .modal p {
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+
+    .modal-close {
+      margin-top: 20px;
+      padding: 10px 28px;
+      background: var(--dark-brown);
+      color: var(--cream);
+      border: none;
+      border-radius: 40px;
+      font-family: 'Jost', sans-serif;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    /* Animations */
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero-top-leaf {
+      animation: fadeInDown 1s ease 0.2s both;
+    }
+
+    .names-hero {
+      animation: fadeInDown 1s ease 0.5s both;
+    }
+
+    .hero-date {
+      animation: fadeInDown 1s ease 0.7s both;
+    }
+
+    /* photo-frame removed */
+    .music-player {
+      animation: fadeInDown 1s ease 1.1s both;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ===== PANTALLA DE BIENVENIDA ===== -->
+  <div id="welcome-screen" style="
+  position: fixed; inset: 0; z-index: 9999;
+  background: #4a3220;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center; padding: 40px;
+  transition: opacity 0.8s ease;">
+
+    <svg viewBox="0 0 200 60" style="width:200px;margin-bottom:32px;opacity:0.35;">
+      <ellipse cx="40" cy="30" rx="35" ry="14" fill="#b5c4ab" transform="rotate(-20 40 30)" />
+      <ellipse cx="160" cy="30" rx="35" ry="14" fill="#b5c4ab" transform="rotate(20 160 30)" />
+      <ellipse cx="100" cy="20" rx="25" ry="10" fill="#8a9e7e" />
+      <path d="M100 40 L40 30 M100 40 L160 30" stroke="#8a9e7e" stroke-width="1" opacity="0.5" />
+    </svg>
+
+    <p style="font-family:'Jost',sans-serif;font-weight:200;font-size:11px;
+    letter-spacing:6px;text-transform:uppercase;color:#d4b896;margin-bottom:16px;">
+      ¡Nos Casamos!
+    </p>
+
+    <p style="font-family:'Playfair Display',serif;font-style:italic;
+    font-size:52px;color:#f5efe6;line-height:1.1;margin-bottom:8px;">
+      Fernando
+    </p>
+    <p style="font-family:'Playfair Display',serif;font-size:24px;color:#b87d4b;margin-bottom:8px;">&amp;</p>
+    <p style="font-family:'Playfair Display',serif;font-style:italic;
+    font-size:52px;color:#f5efe6;line-height:1.1;margin-bottom:32px;">
+      Rosario
+    </p>
+
+    <p style="font-family:'Jost',sans-serif;font-weight:200;font-size:11px;
+    letter-spacing:8px;color:#d4b896;margin-bottom:48px;">
+      0 6 · 0 2 · 2 0 2 5
+    </p>
+
+    <button onclick="openInvitation()" style="
+    padding:16px 44px;
+    background:transparent;
+    border:1px solid #b87d4b;
+    border-radius:40px;
+    color:#b87d4b;
+    font-family:'Jost',sans-serif;
+    font-size:11px;
+    letter-spacing:4px;
+    text-transform:uppercase;
+    cursor:pointer;
+    transition:all 0.3s ease;" onmouseover="this.style.background='#b87d4b';this.style.color='white'"
+      onmouseout="this.style.background='transparent';this.style.color='#b87d4b'">
+      ✉ Abrir Invitación
+    </button>
+
+    <p style="margin-top:20px;font-size:11px;color:#6b4a2a;letter-spacing:2px;">
+      🎵 Con música
+    </p>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section id="hero">
+    <!-- Leaf decoration top -->
+    <svg class="hero-top-leaf" viewBox="0 0 400 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M200 10 C160 20, 100 40, 60 30 C80 50, 120 60, 200 50 C280 60, 320 50, 340 30 C300 40, 240 20, 200 10Z"
+        fill="#8a9e7e" opacity="0.5" />
+      <path d="M200 10 C170 30, 130 55, 80 45 C110 65, 160 70, 200 60" stroke="#8a9e7e" stroke-width="1" fill="none"
+        opacity="0.4" />
+      <path d="M200 10 C230 30, 270 55, 320 45 C290 65, 240 70, 200 60" stroke="#8a9e7e" stroke-width="1" fill="none"
+        opacity="0.4" />
+      <!-- Small leaves -->
+      <ellipse cx="80" cy="35" rx="20" ry="10" fill="#b5c4ab" opacity="0.6" transform="rotate(-30 80 35)" />
+      <ellipse cx="120" cy="20" rx="18" ry="8" fill="#8a9e7e" opacity="0.5" transform="rotate(-15 120 20)" />
+      <ellipse cx="320" cy="35" rx="20" ry="10" fill="#b5c4ab" opacity="0.6" transform="rotate(30 320 35)" />
+      <ellipse cx="280" cy="20" rx="18" ry="8" fill="#8a9e7e" opacity="0.5" transform="rotate(15 280 20)" />
+      <ellipse cx="155" cy="15" rx="14" ry="6" fill="#8a9e7e" opacity="0.4" transform="rotate(-5 155 15)" />
+      <ellipse cx="245" cy="15" rx="14" ry="6" fill="#8a9e7e" opacity="0.4" transform="rotate(5 245 15)" />
+      <!-- Branches -->
+      <path d="M200 10 L80 55 M200 10 L320 55 M200 10 L140 65 M200 10 L260 65" stroke="#8a9e7e" stroke-width="0.8"
+        opacity="0.35" />
+    </svg>
+
+    <p class="announces">¡Nos Casamos!</p>
+
+    <h1 class="names-hero">
+      Fernando
+      <span class="ampersand">&amp;</span>
+      Rosario
+    </h1>
+
+    <p class="hero-date">0 6 · 0 2 · 2 0 2 5</p>
+
+    <!-- FOTO PORTADA con efecto rasgado -->
+    <div style="position:relative;width:100%;max-width:480px;margin:24px 0 0;">
+
+      <!-- Borde rasgado superior -->
+      <div style="position:relative;z-index:2;margin-bottom:-3px;">
+        <svg viewBox="0 0 500 50" preserveAspectRatio="none" style="width:100%;height:50px;display:block;">
+          <path
+            d="M0,50 L0,28 C20,40 45,12 75,28 C100,42 130,10 165,24 C195,36 220,8 255,22 C285,35 315,10 345,26 C370,38 400,12 430,22 C455,30 478,16 500,24 L500,50 Z"
+            fill="#fdf8f2" />
+        </svg>
+      </div>
+
+      <!-- Foto -->
+      <div style="line-height:0;overflow:hidden;">
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?w=800&q=80&fit=crop" alt="Fernando & Rosario"
+          style="width:100%;height:420px;object-fit:cover;display:block;">
+      </div>
+
+      <!-- Borde rasgado inferior -->
+      <div style="position:relative;z-index:2;margin-top:-3px;">
+        <svg viewBox="0 0 500 50" preserveAspectRatio="none" style="width:100%;height:50px;display:block;">
+          <path
+            d="M0,0 L0,22 C25,10 55,35 88,18 C115,4 145,30 178,16 C205,4 238,28 268,16 C298,4 325,30 358,20 C385,10 415,32 445,18 C468,8 488,24 500,18 L500,0 Z"
+            fill="#fdf8f2" />
+        </svg>
+      </div>
+
+    </div>
+
+    <div class="music-player">
+      <p class="music-hint">Nuestra canción</p>
+      <button class="play-btn" onclick="toggleMusic(this)">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+          <path d="M3 2.5v11l10-5.5L3 2.5z" />
+        </svg>
+      </button>
+      <p class="song-title">♪ Agrega tu canción favorita</p>
+    </div>
+  </section>
+
+
+  <!-- ===== CARRUSEL ===== -->
+  <div id="carrusel-section"
+    style="width:100%;background:var(--warm-white);padding:48px 0 40px;overflow:hidden;opacity:0;transition:opacity 1s ease;">
+
+    <p
+      style="font-family:'Jost',sans-serif;font-weight:200;font-size:11px;letter-spacing:6px;text-transform:uppercase;color:var(--text-light);text-align:center;margin-bottom:32px;">
+      Nuestra Historia</p>
+
+    <div style="position:relative;">
+      <div
+        style="position:absolute;left:0;top:0;bottom:0;width:60px;background:linear-gradient(to right,var(--warm-white),transparent);z-index:2;pointer-events:none;">
+      </div>
+      <div
+        style="position:absolute;right:0;top:0;bottom:0;width:60px;background:linear-gradient(to left,var(--warm-white),transparent);z-index:2;pointer-events:none;">
+      </div>
+
+      <div id="carousel-track"
+        style="display:flex;gap:16px;padding:8px 40px;transition:transform 0.8s cubic-bezier(0.4,0,0.2,1);">
+        <div class="cslide"
+          style="min-width:220px;height:280px;flex-shrink:0;border-radius:4px;overflow:hidden;box-shadow:0 8px 32px rgba(74,50,32,0.15);">
+          <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=500&q=80&fit=crop" alt="" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="cslide"
+          style="min-width:220px;height:280px;flex-shrink:0;border-radius:4px;overflow:hidden;box-shadow:0 8px 32px rgba(74,50,32,0.15);margin-top:24px;">
+          <img src="https://images.unsplash.com/photo-1537633552985-df8429e8048b?w=500&q=80&fit=crop" alt="" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+        <div class="cslide"
+          style="min-width:220px;height:280px;flex-shrink:0;border-radius:4px;overflow:hidden;box-shadow:0 8px 32px rgba(74,50,32,0.15);">
+          <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?w=500&q=80&fit=crop" alt="" style="width:100%;height:100%;object-fit:cover;">
+        </div>
+
+      </div>
+    </div>
+
+    <div id="carousel-dots" style="display:flex;justify-content:center;gap:8px;margin-top:24px;"></div>
+  </div>
+
+  <!-- ===== QUOTE ===== -->
+  <div class="quote-section">
+    <p class="quote-text">
+      "El amor es paciente, es bondadoso. El amor no tiene envidia, no es presumido ni orgulloso. Todo lo sufre, todo lo
+      cree, todo lo espera, todo lo soporta."
+    </p>
+    <p class="quote-ref">— 1 Corintios 13:4,7</p>
+  </div>
+
+  <!-- ===== FAMILY ===== -->
+  <section class="section-alt" id="familia">
+    <h3>Con la bendición de</h3>
+    <h2>Nuestras Familias</h2>
+    <div class="ornament"><span>✦</span></div>
+
+    <div class="family-block">
+      <p class="family-label">Padres de la Novia</p>
+      <p class="family-names">
+        María Elena Torres Vega<br>
+        Carlos Alberto Delgadillo Ruiz
+      </p>
+    </div>
+
+    <div class="family-divider"></div>
+
+    <div class="family-block">
+      <p class="family-label">Padres del Novio</p>
+      <p class="family-names">
+        Rosa Amelia Morán Castillo<br>
+        Juan Alberto Guevara López
+      </p>
+    </div>
+
+    <div class="family-divider"></div>
+
+    <div class="family-block">
+      <p class="family-label">Padrinos</p>
+      <p class="family-names">
+        Ana Lucía Pérez & Roberto Sánchez
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== DATE & COUNTDOWN ===== -->
+  <section id="fecha">
+    <h3>Te esperamos el</h3>
+    <h2>Sábado 6 de Febrero, 2025</h2>
+    <div class="ornament"><span>✦</span></div>
+
+    <p>Lima, Perú</p>
+
+    <div class="countdown-wrap">
+      <div class="count-item">
+        <span class="count-num" id="days">---</span>
+        <span class="count-label">Días</span>
+      </div>
+      <span class="count-sep">:</span>
+      <div class="count-item">
+        <span class="count-num" id="hours">--</span>
+        <span class="count-label">Horas</span>
+      </div>
+      <span class="count-sep">:</span>
+      <div class="count-item">
+        <span class="count-num" id="minutes">--</span>
+        <span class="count-label">Min</span>
+      </div>
+      <span class="count-sep">:</span>
+      <div class="count-item">
+        <span class="count-num" id="seconds">--</span>
+        <span class="count-label">Seg</span>
+      </div>
+    </div>
+
+    <div class="event-card">
+      <div class="event-icon">🏛️</div>
+      <p class="event-name">Ceremonia Civil</p>
+      <p class="event-detail"><strong>Hora:</strong> 3:00 p.m.</p>
+      <p class="event-detail"><strong>Lugar:</strong> Villa El Salvador<br>Lima, Perú</p>
+      <a href="https://maps.google.com" target="_blank" class="map-btn">
+        📍 Ver mapa
+      </a>
+    </div>
+  </section>
+
+  <!-- ===== ITINERARY & DRESS CODE ===== -->
+  <section class="section-alt" id="itinerario">
+    <h3>El Gran Día</h3>
+    <h2>Itinerario</h2>
+    <div class="ornament"><span>✦</span></div>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <p class="tl-time">3:00 p.m.</p>
+        <p class="tl-event">Ceremonia Civil</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-time">4:00 p.m.</p>
+        <p class="tl-event">Recepción de Invitados</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-time">5:00 p.m.</p>
+        <p class="tl-event">Brindis & Celebración</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-time">6:30 p.m.</p>
+        <p class="tl-event">Vals de los Novios</p>
+      </div>
+      <div class="tl-item">
+        <p class="tl-time">7:00 p.m.</p>
+        <p class="tl-event">Cena & Fiesta</p>
+      </div>
+    </div>
+
+    <div class="dress-code-box">
+      <p class="dress-code-sub">Dress Code</p>
+      <p class="dress-code-title">Elegante</p>
+      <div class="color-palette">
+        <div class="swatch" style="background:#d4b896;" title="Beige"></div>
+        <div class="swatch" style="background:#8a9e7e;" title="Salvia"></div>
+        <div class="swatch" style="background:#c4956a;" title="Cobre"></div>
+        <div class="swatch" style="background:#4a3220;" title="Marrón oscuro"></div>
+        <div class="swatch" style="background:#e8d0b0;" title="Arena"></div>
+      </div>
+      <p class="dress-note">Por favor, dejen el blanco para la novia 🤍</p>
+    </div>
+  </section>
+
+  <!-- ===== GIFTS ===== -->
+  <section id="regalos">
+    <h3>Si deseas obsequiarnos</h3>
+    <h2>Regalos</h2>
+    <div class="ornament"><span>✦</span></div>
+
+    <p>El mejor regalo es tu presencia en este día tan especial. Pero si deseas hacernos un obsequio, aquí nuestras
+      opciones:</p>
+
+    <div class="gift-options">
+      <div class="gift-card" onclick="showModal('account')">
+        <div class="gift-card-icon">🏦</div>
+        <p class="gift-card-title">Número de cuenta</p>
+      </div>
+      <div class="gift-card" onclick="showModal('wishlist')">
+        <div class="gift-card-icon">🎁</div>
+        <p class="gift-card-title">Lista de regalos</p>
+      </div>
+    </div>
+
+    <div class="ornament" style="margin-top: 40px;"><span>✦</span></div>
+
+    <h2 style="margin-top: 24px;">Buzón de Deseos</h2>
+    <p style="margin-bottom: 24px;">Nos encantaría leer tus palabras. ¡Déjanos un mensaje que guardaremos para siempre!
+    </p>
+
+    <div class="wishes-form" id="wishesWrapper">
+      <input type="text" id="wishName" placeholder="Tu nombre" maxlength="60">
+      <textarea id="wishMessage" rows="4" placeholder="Escribe tu mensaje aquí..." maxlength="500"></textarea>
+      <button class="submit-btn" onclick="sendWish()">Enviar mensaje ✉</button>
+    </div>
+    <div class="form-success" id="wishSuccess">
+      ✨ ¡Gracias! Tu mensaje llegó a nuestros corazones.
+    </div>
+  </section>
+
+  <!-- ===== CONFIRMATION ===== -->
+  <section class="section-alt" id="confirmacion">
+    <h3>Tu presencia es muy importante</h3>
+    <h2>Confirmar Asistencia</h2>
+    <div class="ornament"><span>✦</span></div>
+
+    <p class="deadline-note">Por favor confirma tu asistencia antes del<br><strong>06 de Diciembre, 2024</strong></p>
+
+    <div class="confirm-form" id="confirmWrapper">
+      <input type="text" id="cfName" placeholder="Tu nombre completo" maxlength="80" required>
+      <input type="tel" id="cfPhone" placeholder="Tu teléfono (opcional)" maxlength="20">
+      <select id="cfAttend">
+        <option value="">¿Asistirás? *</option>
+        <option value="Sí, asistiré">✅ Sí, asistiré con mucho gusto</option>
+        <option value="No podré asistir">❌ Lamentablemente no podré asistir</option>
+      </select>
+      <select id="cfGuests">
+        <option value="">Número de invitados *</option>
+        <option value="1">Solo yo (1 persona)</option>
+        <option value="2">2 personas</option>
+        <option value="3">3 personas</option>
+        <option value="4">4 personas</option>
+      </select>
+      <input type="text" id="cfNote" placeholder="Alguna nota especial (opcional)" maxlength="200">
+      <button class="submit-btn" onclick="sendConfirmation()">Confirmar Asistencia 💌</button>
+    </div>
+    <div class="form-success" id="confirmSuccess">
+      ✨ ¡Gracias! Hemos recibido tu confirmación.
+    </div>
+
+    <div class="no-kids-box" style="margin-top: 32px;">
+      <h4>Solo adultos 🌙</h4>
+      <p>Amamos a los niños, pero hemos reservado este espacio exclusivamente para adultos. Pequeños, ¡dulces sueños!
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer id="footer">
+    <!-- Bottom leaf decoration -->
+    <svg viewBox="0 0 400 80" fill="none" xmlns="http://www.w3.org/2000/svg"
+      style="width:100%;max-width:400px;margin-bottom:24px;opacity:0.3;">
+      <ellipse cx="60" cy="40" rx="40" ry="16" fill="#b5c4ab" transform="rotate(-20 60 40)" />
+      <ellipse cx="340" cy="40" rx="40" ry="16" fill="#b5c4ab" transform="rotate(20 340 40)" />
+      <ellipse cx="160" cy="30" rx="30" ry="12" fill="#8a9e7e" transform="rotate(-10 160 30)" />
+      <ellipse cx="240" cy="30" rx="30" ry="12" fill="#8a9e7e" transform="rotate(10 240 30)" />
+      <path d="M200 60 L60 40 M200 60 L340 40 M200 60 L150 25 M200 60 L250 25" stroke="#8a9e7e" stroke-width="1"
+        opacity="0.5" />
+    </svg>
+
+    <div class="footer-monogram">F &amp; R</div>
+    <p class="footer-tagline">Con mucha ilusión queremos vivir este momento<br>rodeados de las personas que forman parte
+      de nuestra historia.</p>
+    <p class="footer-date">0 6 · 0 2 · 2 0 2 5 &nbsp;·&nbsp; L I M A , P E R Ú</p>
+    <div style="margin-top: 32px; color: var(--sand); font-size: 20px;">🌿</div>
+    <p style="margin-top: 16px; font-size: 20px; color: var(--sand);">¡Te Esperamos!</p>
+  </footer>
+
+  <!-- ===== MODALS ===== -->
+  <div class="modal-overlay" id="modal-account" onclick="closeModal('account')">
+    <div class="modal" onclick="event.stopPropagation()">
+      <h3>Número de Cuenta 🏦</h3>
+      <p><strong>Banco:</strong> [Nombre del banco]</p>
+      <p><strong>Titular:</strong> Fernando</p>
+      <p><strong>Cuenta:</strong> XXXX-XXXX-XXXX-XXXX</p>
+      <p style="margin-top:8px; font-size:12px; color:#8b6340;">Reemplaza estos datos con tu información real</p>
+      <button class="modal-close" onclick="closeModal('account')">Cerrar</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="modal-wishlist" onclick="closeModal('wishlist')">
+    <div class="modal" onclick="event.stopPropagation()">
+      <h3>Lista de Regalos 🎁</h3>
+      <p>Puedes agregar aquí el link a tu lista de regalos de tienda o cualquier otra preferencia.</p>
+      <p style="margin-top:8px; font-size:12px; color:#8b6340;">Edita este modal con tu información</p>
+      <button class="modal-close" onclick="closeModal('wishlist')">Cerrar</button>
+    </div>
+  </div>
+
+  <script>
+
+    // ---- CARRUSEL AUTOMÁTICO ----
+    (function () {
+      const track = document.getElementById('carousel-track');
+      const section = document.getElementById('carrusel-section');
+      const dotsContainer = document.getElementById('carousel-dots');
+      if (!track) return;
+
+      const slides = track.querySelectorAll('.cslide');
+      const total = slides.length;
+      let current = 0;
+      let autoTimer = null;
+
+      // Crear puntos
+      slides.forEach((_, i) => {
+        const dot = document.createElement('div');
+        dot.style.cssText = 'width:6px;height:6px;border-radius:50%;background:var(--sand);cursor:pointer;transition:all 0.3s;';
+        dot.addEventListener('click', () => goTo(i));
+        dotsContainer.appendChild(dot);
+      });
+
+      function updateDots() {
+        dotsContainer.querySelectorAll('div').forEach((d, i) => {
+          d.style.background = i === current ? 'var(--copper)' : 'var(--sand)';
+          d.style.width = i === current ? '20px' : '6px';
+        });
+      }
+
+      function goTo(index) {
+        current = index;
+        const slideWidth = slides[0].offsetWidth + 16;
+        const containerWidth = track.parentElement.offsetWidth;
+        const offset = Math.max(0, (current * slideWidth) - (containerWidth / 2) + (slideWidth / 2));
+        track.style.transform = 'translateX(-' + offset + 'px)';
+        updateDots();
+      }
+
+      function next() {
+        goTo((current + 1) % total);
+      }
+
+      // Swipe táctil
+      let touchStartX = 0;
+      track.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; clearInterval(autoTimer); }, { passive: true });
+      track.addEventListener('touchend', e => {
+        const diff = touchStartX - e.changedTouches[0].clientX;
+        if (Math.abs(diff) > 50) diff > 0 ? next() : goTo((current - 1 + total) % total);
+        startAuto();
+      }, { passive: true });
+
+      function startAuto() {
+        clearInterval(autoTimer);
+        autoTimer = setInterval(next, 3000);
+      }
+
+      // Fade in cuando entra en pantalla
+      const sectionObserver = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            section.style.opacity = '1';
+            startAuto();
+            sectionObserver.disconnect();
+          }
+        });
+      }, { threshold: 0.2 });
+      sectionObserver.observe(section);
+
+      updateDots();
+    })();
+
+    // ---- WELCOME SCREEN & AUTOPLAY ----
+    function openInvitation() {
+      const audio = document.getElementById('weddingAudio');
+      const screen = document.getElementById('welcome-screen');
+      const btn = document.querySelector('.play-btn');
+
+      // Reproducir música
+      if (audio) {
+        audio.play().then(() => {
+          if (btn) btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><rect x="3" y="2" width="4" height="12"/><rect x="9" y="2" width="4" height="12"/></svg>';
+        }).catch(() => { });
+      }
+
+      // Ocultar pantalla de bienvenida con fade
+      if (screen) {
+        screen.style.opacity = '0';
+        screen.style.pointerEvents = 'none';
+        setTimeout(() => { screen.style.display = 'none'; }, 800);
+      }
+    }
+
+    // ---- MUSIC TOGGLE ----
+    function toggleMusic(btn) {
+      const audio = document.getElementById('weddingAudio');
+      if (!audio) return;
+      if (audio.paused) {
+        audio.play();
+        btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><rect x="3" y="2" width="4" height="12"/><rect x="9" y="2" width="4" height="12"/></svg>';
+      } else {
+        audio.pause();
+        btn.innerHTML = '<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2.5v11l10-5.5L3 2.5z"/></svg>';
+      }
+    }
+
+    // ---- SCROLL REVEAL ----
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('section').forEach(s => observer.observe(s));
+
+    // ---- COUNTDOWN ----
+    function updateCountdown() {
+      const target = new Date('2025-02-06T15:00:00-05:00');
+      const now = new Date();
+      const diff = target - now;
+      if (diff <= 0) {
+        ['days', 'hours', 'minutes', 'seconds'].forEach(id => document.getElementById(id).textContent = '00');
+        return;
+      }
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('days').textContent = String(d).padStart(3, '0');
+      document.getElementById('hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // ---- MODALS ----
+    function showModal(type) {
+      document.getElementById('modal-' + type).classList.add('active');
+    }
+    function closeModal(type) {
+      document.getElementById('modal-' + type).classList.remove('active');
+    }
+
+    // ---- GOOGLE SHEETS INTEGRATION ----
+    const GOOGLE_SCRIPT_URL = 'TU_URL_DE_GOOGLE_APPS_SCRIPT_AQUI';
+
+    async function sendToSheet(sheetName, data) {
+      if (GOOGLE_SCRIPT_URL === 'TU_URL_DE_GOOGLE_APPS_SCRIPT_AQUI') {
+        console.warn('⚠️ Configura tu Google Apps Script URL');
+        return true;
+      }
+      try {
+        await fetch(GOOGLE_SCRIPT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ sheet: sheetName, ...data, timestamp: new Date().toLocaleString('es-PE') })
+        });
+        return true;
+      } catch (e) { return false; }
+    }
+
+    async function sendWish() {
+      const name = document.getElementById('wishName').value.trim();
+      const msg = document.getElementById('wishMessage').value.trim();
+      if (!name || !msg) { alert('Por favor completa tu nombre y mensaje.'); return; }
+      const btn = document.querySelector('#wishesWrapper .submit-btn');
+      btn.disabled = true; btn.textContent = 'Enviando...';
+      await sendToSheet('Deseos', { nombre: name, mensaje: msg });
+      document.getElementById('wishesWrapper').style.display = 'none';
+      document.getElementById('wishSuccess').style.display = 'block';
+    }
+
+    async function sendConfirmation() {
+      const name = document.getElementById('cfName').value.trim();
+      const phone = document.getElementById('cfPhone').value.trim();
+      const attend = document.getElementById('cfAttend').value;
+      const guests = document.getElementById('cfGuests').value;
+      const note = document.getElementById('cfNote').value.trim();
+      if (!name || !attend || !guests) { alert('Por favor completa los campos requeridos.'); return; }
+      const btn = document.querySelector('#confirmWrapper .submit-btn');
+      btn.disabled = true; btn.textContent = 'Enviando...';
+      await sendToSheet('Confirmaciones', { nombre: name, telefono: phone, asistencia: attend, invitados: guests, nota: note });
+      document.getElementById('confirmWrapper').style.display = 'none';
+      document.getElementById('confirmSuccess').style.display = 'block';
+    }
+
+    /*
+    === GOOGLE APPS SCRIPT (copia esto en script.google.com) ===
+    function doPost(e) {
+      const data = JSON.parse(e.postData.contents);
+      const ss = SpreadsheetApp.openById('TU_SPREADSHEET_ID');
+      const sheet = ss.getSheetByName(data.sheet) || ss.insertSheet(data.sheet);
+      if (sheet.getLastRow() === 0) {
+        sheet.appendRow(Object.keys(data).filter(k => k !== 'sheet'));
+      }
+      sheet.appendRow(Object.entries(data).filter(([k]) => k !== 'sheet').map(([,v]) => v));
+      return ContentService.createTextOutput(JSON.stringify({status:'ok'})).setMimeType(ContentService.MimeType.JSON);
+    }
+    */
+  </script>
+</body>
+
+</html>

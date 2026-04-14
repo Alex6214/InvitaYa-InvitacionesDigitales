@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Valentina — XV Años</title>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=EB+Garamond:ital,wght@0,400;1,400&family=Jost:wght@200;300;400&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --rose: #C4728A;
+      --rose-light: #E8A0B4;
+      --rose-pale: #F5D5E0;
+      --blush: #FAF0F3;
+      --mauve: #8B5A6A;
+      --dark: #2A1A20;
+      --text: #3D2530;
+      --text-light: #7A5560;
+      --white: #FFFBFC;
+      --gold: #C9A070;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: var(--white);
+      color: var(--text);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* SPLASH */
+    .splash {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      background: var(--white);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+
+    .splash.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .splash-xv {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(5rem, 20vw, 10rem);
+      color: transparent;
+      -webkit-text-stroke: 1px var(--rose);
+      line-height: 1;
+      font-style: italic;
+    }
+
+    .splash-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-style: italic;
+      color: var(--rose);
+      letter-spacing: 0.1em;
+    }
+
+    .splash-btn {
+      margin-top: 1.5rem;
+      padding: 0.9rem 2.5rem;
+      border: 1px solid var(--rose);
+      background: transparent;
+      color: var(--rose);
+      font-family: 'Jost', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .splash-btn:hover {
+      background: var(--rose);
+      color: var(--white);
+    }
+
+    /* PETAL BG */
+    .petal-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      font-size: 1rem;
+      opacity: 0.08;
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translateY(-20px) rotate(0deg);
+        opacity: 0;
+      }
+
+      10% {
+        opacity: 0.08;
+      }
+
+      90% {
+        opacity: 0.08;
+      }
+
+      100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+
+    /* ORNAMENTOS */
+    .ornament {
+      text-align: center;
+      color: var(--rose);
+      margin: 1rem 0;
+      font-size: 1rem;
+      opacity: 0.5;
+    }
+
+    .divider {
+      width: 60px;
+      height: 1px;
+      background: var(--rose);
+      margin: 1.5rem auto;
+      opacity: 0.3;
+    }
+
+    .divider-long {
+      width: 140px;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--rose), transparent);
+      margin: 2rem auto;
+      opacity: 0.4;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      background: linear-gradient(180deg, var(--blush) 0%, var(--white) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: 'XV';
+      position: absolute;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(10rem, 40vw, 22rem);
+      color: var(--rose);
+      opacity: 0.04;
+      font-style: italic;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      user-select: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-label {
+      font-size: 0.65rem;
+      letter-spacing: 0.6em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 14vw, 7rem);
+      font-style: italic;
+      color: var(--dark);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    .hero-xv {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      color: var(--rose);
+      letter-spacing: 0.3em;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-date {
+      font-size: 0.75rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--text-light);
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--text-light);
+      max-width: 280px;
+      margin: 0 auto;
+      line-height: 1.8;
+    }
+
+    /* SECCIONES */
+    section {
+      padding: 5rem 1.5rem;
+      max-width: 600px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .section-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--rose);
+      text-align: center;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 7vw, 3rem);
+      text-align: center;
+      color: var(--dark);
+      margin-bottom: 2rem;
+      font-style: italic;
+    }
+
+    .section-title strong {
+      font-style: normal;
+      color: var(--rose);
+    }
+
+    /* FOTO COLLAGE */
+    .photo-collage {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 160px 160px;
+      gap: 0.5rem;
+      margin: 2rem 0;
+    }
+
+    .photo-collage .photo-main {
+      grid-row: 1 / 3;
+    }
+
+    .photo-placeholder {
+      background: var(--blush);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      color: var(--rose-light);
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      border: 1px dashed rgba(196, 114, 138, 0.3);
+    }
+
+    .photo-placeholder .icon {
+      font-size: 1.5rem;
+      opacity: 0.5;
+    }
+
+    /* PADRES */
+    .parents-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .parent-card {
+      border: 1px solid rgba(196, 114, 138, 0.2);
+      padding: 1.5rem 1rem;
+      text-align: center;
+      background: var(--blush);
+    }
+
+    .parent-role {
+      font-size: 0.6rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 0.5rem;
+    }
+
+    .parent-names {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* COUNTDOWN */
+    .countdown-wrap {
+      background: linear-gradient(135deg, var(--rose) 0%, var(--mauve) 100%);
+      padding: 3rem 1rem;
+      text-align: center;
+      color: var(--white);
+    }
+
+    .countdown-label-top {
+      font-size: 0.6rem;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      opacity: 0.8;
+      margin-bottom: 0.5rem;
+    }
+
+    .countdown-grid {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+
+    .countdown-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .countdown-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 10vw, 3.5rem);
+      line-height: 1;
+    }
+
+    .countdown-unit {
+      font-size: 0.55rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      opacity: 0.7;
+    }
+
+    .countdown-sep {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      opacity: 0.4;
+      align-self: flex-start;
+      padding-top: 0.2rem;
+    }
+
+    /* DETALLE */
+    .event-detail {
+      background: var(--blush);
+      border-left: 3px solid var(--rose);
+      padding: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .event-type {
+      font-size: 0.6rem;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 0.5rem;
+    }
+
+    .event-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-style: italic;
+      color: var(--dark);
+      margin-bottom: 0.8rem;
+    }
+
+    .event-info {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      line-height: 2;
+    }
+
+    .event-info strong {
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    .map-link {
+      display: inline-block;
+      margin-top: 0.8rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(196, 114, 138, 0.3);
+      padding-bottom: 2px;
+    }
+
+    /* ITINERARIO */
+    .timeline {
+      position: relative;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 2.5rem;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(to bottom, transparent, var(--rose-light), transparent);
+      opacity: 0.5;
+    }
+
+    .timeline-item {
+      display: flex;
+      gap: 1.5rem;
+      padding: 0 0 2rem 0;
+      align-items: flex-start;
+    }
+
+    .timeline-time {
+      min-width: 5rem;
+      text-align: right;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      color: var(--rose);
+      padding-top: 0.2rem;
+    }
+
+    .timeline-dot {
+      width: 10px;
+      height: 10px;
+      border: 2px solid var(--rose);
+      border-radius: 50%;
+      background: var(--white);
+      flex-shrink: 0;
+      margin-top: 0.15rem;
+    }
+
+    .timeline-event {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-style: italic;
+      color: var(--dark);
+    }
+
+    /* DRESS CODE */
+    .dress-card {
+      background: linear-gradient(135deg, var(--blush) 0%, rgba(245, 213, 224, 0.3) 100%);
+      border: 1px solid rgba(196, 114, 138, 0.2);
+      padding: 2.5rem;
+      text-align: center;
+    }
+
+    .dress-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .dress-label {
+      font-size: 0.6rem;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--rose);
+      margin-bottom: 0.5rem;
+    }
+
+    .dress-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-style: italic;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .dress-note {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      font-style: italic;
+    }
+
+    /* FORMS */
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      background: var(--blush);
+      border: 1px solid rgba(196, 114, 138, 0.25);
+      color: var(--text);
+      padding: 0.9rem 1rem;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 300;
+      outline: none;
+      transition: border-color 0.3s;
+      appearance: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--rose);
+    }
+
+    .form-group input::placeholder,
+    .form-group textarea::placeholder {
+      color: var(--rose-light);
+    }
+
+    .form-group textarea {
+      resize: none;
+      height: 110px;
+    }
+
+    .form-group select option {
+      background: white;
+    }
+
+    .btn-rose {
+      background: var(--rose);
+      color: var(--white);
+      border: none;
+      padding: 1rem 2rem;
+      font-family: 'Jost', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      cursor: pointer;
+      width: 100%;
+      transition: all 0.3s;
+    }
+
+    .btn-rose:hover {
+      background: var(--mauve);
+    }
+
+    .success-msg {
+      display: none;
+      text-align: center;
+      color: var(--rose);
+      font-size: 0.85rem;
+      font-style: italic;
+      font-family: 'Cormorant Garamond', serif;
+      padding: 1rem;
+      border: 1px solid rgba(196, 114, 138, 0.3);
+      background: var(--blush);
+    }
+
+    /* FOOTER */
+    .footer-section {
+      padding: 5rem 1.5rem;
+      text-align: center;
+      background: linear-gradient(180deg, var(--white) 0%, var(--blush) 100%);
+      position: relative;
+      z-index: 1;
+    }
+
+    .footer-monogram {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5rem;
+      font-style: italic;
+      color: transparent;
+      -webkit-text-stroke: 1px rgba(196, 114, 138, 0.4);
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+
+    .footer-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-style: italic;
+      color: var(--text-light);
+      max-width: 300px;
+      margin: 0 auto 2rem;
+      line-height: 1.9;
+    }
+
+    .footer-date {
+      font-size: 0.6rem;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--rose);
+      opacity: 0.7;
+    }
+
+    /* MUSIC BADGE */
+    .music-badge {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      background: var(--white);
+      border: 1px solid rgba(196, 114, 138, 0.3);
+      padding: 0.6rem 1rem;
+      font-size: 0.65rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--rose);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 4px 20px rgba(196, 114, 138, 0.1);
+    }
+
+    .music-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--rose);
+      border-radius: 50%;
+      animation: blink 1s ease-in-out infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0.2
+      }
+    }
+
+    /* FADE IN */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(25px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* SCROLL HINT */
+    .scroll-hint {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.5rem;
+      opacity: 0.4;
+      animation: bounce 2s ease-in-out infinite;
+    }
+
+    @keyframes bounce {
+
+      0%,
+      100% {
+        transform: translateX(-50%) translateY(0)
+      }
+
+      50% {
+        transform: translateX(-50%) translateY(6px)
+      }
+    }
+
+    .scroll-hint span {
+      font-size: 0.55rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--rose);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- PETAL BG -->
+  <div class="petal-bg" id="petals"></div>
+
+  <!-- MUSIC BADGE -->
+  <div class="music-badge">
+    <div class="music-dot"></div>🎵 Con música
+  </div>
+
+  <!-- SPLASH -->
+  <div class="splash" id="splash">
+    <div class="splash-xv">XV</div>
+    <div class="splash-name">Valentina</div>
+    <button class="splash-btn" onclick="openInvitation()">✉ Abrir Invitación</button>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-content fade-in">
+      <div class="hero-label">Mis Quinceaños</div>
+      <h1 class="hero-name">Valentina</h1>
+      <div class="hero-xv">XV Años</div>
+      <div class="hero-date">1 5 · 0 8 · 2 0 2 5</div>
+      <div class="ornament">❦ ❧</div>
+      <p class="hero-quote">"Hoy comienzo un nuevo capítulo de mi historia"</p>
+    </div>
+    <div class="scroll-hint">
+      <svg width="20" height="30" viewBox="0 0 20 30" fill="none">
+        <rect x="7" y="1" width="6" height="14" rx="3" stroke="#C4728A" stroke-width="1" />
+        <circle cx="10" cy="6" r="2" fill="#C4728A" opacity="0.5">
+          <animate attributeName="cy" values="4;9;4" dur="1.5s" repeatCount="indefinite" />
+        </circle>
+      </svg>
+      <span>Desliza</span>
+    </div>
+  </div>
+
+  <!-- FOTO -->
+  <section class="fade-in">
+    <div class="section-label">La quinceañera</div>
+    <h2 class="section-title"><strong>Valentina</strong></h2>
+    <div class="photo-collage">
+      <div class="photo-placeholder photo-main">
+        <span class="icon">📸</span><span>Foto principal</span>
+      </div>
+      <div class="photo-placeholder"><span class="icon">🌸</span><span>Foto 2</span></div>
+      <div class="photo-placeholder"><span class="icon">💐</span><span>Foto 3</span></div>
+    </div>
+    <div class="divider-long"></div>
+    <p
+      style="text-align:center; font-family:'Cormorant Garamond',serif; font-size:1.2rem; font-style:italic; color:var(--text-light); line-height:1.8;">
+      "Cada sueño que tengo comienza hoy,<br>el día que me convierto en señorita."
+    </p>
+  </section>
+
+  <!-- PADRES -->
+  <section class="fade-in">
+    <div class="section-label">Con la bendición de</div>
+    <h2 class="section-title">Nuestras <strong>Familias</strong></h2>
+    <div class="parents-grid">
+      <div class="parent-card">
+        <div class="parent-role">Padres</div>
+        <div class="parent-names">María López de Torres<br>Carlos Torres Ruiz</div>
+      </div>
+      <div class="parent-card">
+        <div class="parent-role">Padrinos</div>
+        <div class="parent-names">Ana García<br>& Roberto Sánchez</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COUNTDOWN -->
+  <section class="fade-in" style="padding:0; max-width:100%;">
+    <div class="countdown-wrap">
+      <div class="countdown-label-top">Faltan</div>
+      <div style="font-family:'Cormorant Garamond',serif; font-size:2rem; font-style:italic; opacity:0.9;">para mi Gran
+        Día</div>
+      <div class="countdown-grid">
+        <div class="countdown-item">
+          <div class="countdown-num" id="days">--</div>
+          <div class="countdown-unit">Días</div>
+        </div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-item">
+          <div class="countdown-num" id="hours">--</div>
+          <div class="countdown-unit">Horas</div>
+        </div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-item">
+          <div class="countdown-num" id="minutes">--</div>
+          <div class="countdown-unit">Min</div>
+        </div>
+        <div class="countdown-sep">:</div>
+        <div class="countdown-item">
+          <div class="countdown-num" id="seconds">--</div>
+          <div class="countdown-unit">Seg</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DETALLES -->
+  <section class="fade-in">
+    <div class="section-label">Te esperamos en</div>
+    <h2 class="section-title">Detalles del <strong>Evento</strong></h2>
+    <div class="event-detail">
+      <div class="event-type">🌸 Misa de Quinceaños</div>
+      <div class="event-name">Iglesia Nuestra Señora</div>
+      <div class="event-info">
+        <strong>Fecha:</strong> Viernes 15 de Agosto, 2025<br>
+        <strong>Hora:</strong> 6:00 p.m.<br>
+        <strong>Lugar:</strong> Lima, Perú
+      </div>
+      <a href="https://maps.google.com" class="map-link">📍 Ver mapa</a>
+    </div>
+    <div class="event-detail">
+      <div class="event-type">🎊 Recepción & Fiesta</div>
+      <div class="event-name">Salón Jardines del Lago</div>
+      <div class="event-info">
+        <strong>Hora:</strong> 8:00 p.m.<br>
+        <strong>Lugar:</strong> Lima, Perú
+      </div>
+      <a href="https://maps.google.com" class="map-link">📍 Ver mapa</a>
+    </div>
+  </section>
+
+  <!-- ITINERARIO -->
+  <section class="fade-in">
+    <div class="section-label">La noche</div>
+    <h2 class="section-title">Itinerario <strong>de la Noche</strong></h2>
+    <div class="divider"></div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-time">6:00 p.m.</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-event">Misa de Quinceaños</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">8:00 p.m.</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-event">Recepción de invitados</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">9:00 p.m.</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-event">Ingreso de la quinceañera</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">9:30 p.m.</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-event">Vals de honor & Brindis</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">10:00 p.m.</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-event">Cena & Torta</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-time">11:00 p.m.</div>
+        <div class="timeline-dot"></div>
+        <div class="timeline-event">¡Baile y celebración!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DRESS CODE -->
+  <section class="fade-in">
+    <div class="dress-card">
+      <div class="dress-icon">👗</div>
+      <div class="dress-label">Vestimenta</div>
+      <div class="dress-value">Elegante Formal</div>
+      <div class="divider"></div>
+      <div class="dress-note">Por favor, reserva el rosado para la quinceañera 🌸</div>
+    </div>
+  </section>
+
+  <!-- BUZÓN -->
+  <section class="fade-in">
+    <div class="section-label">Tus palabras</div>
+    <h2 class="section-title">Buzón de <strong>Deseos</strong></h2>
+    <p
+      style="text-align:center; font-size:0.85rem; color:var(--text-light); margin-bottom:2rem; line-height:1.8; font-style:italic; font-family:'Cormorant Garamond',serif; font-size:1.1rem;">
+      Déjame un mensaje que guardaré para siempre 💕
+    </p>
+    <div class="form-group">
+      <input type="text" placeholder="Tu nombre">
+      <textarea placeholder="Tu mensaje o deseo especial..."></textarea>
+      <button class="btn-rose" onclick="sendMessage()">Enviar mensaje ✉</button>
+      <div class="success-msg" id="msgSuccess">✨ ¡Gracias! Tu mensaje llegó a mi corazón.</div>
+    </div>
+  </section>
+
+  <!-- RSVP -->
+  <section class="fade-in">
+    <div class="section-label">Tu presencia es importante</div>
+    <h2 class="section-title">Confirmar <strong>Asistencia</strong></h2>
+    <p style="text-align:center; font-size:0.85rem; color:var(--text-light); margin-bottom:2rem; line-height:1.8;">
+      Por favor confirma antes del <strong style="color:var(--rose);">01 de Agosto, 2025</strong>
+    </p>
+    <div class="form-group">
+      <input type="text" placeholder="Tu nombre completo">
+      <select>
+        <option value="" disabled selected>¿Asistirás? *</option>
+        <option>✅ Sí, asistiré con mucho gusto</option>
+        <option>❌ Lamentablemente no podré asistir</option>
+      </select>
+      <select>
+        <option value="" disabled selected>Número de invitados *</option>
+        <option>Solo yo (1 persona)</option>
+        <option>2 personas</option>
+        <option>3 personas</option>
+        <option>4 personas</option>
+      </select>
+      <button class="btn-rose" onclick="sendRSVP()">Confirmar Asistencia 💌</button>
+      <div class="success-msg" id="rsvpSuccess">✨ ¡Gracias! Hemos recibido tu confirmación.</div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <div class="footer-section fade-in">
+    <div class="footer-monogram">V</div>
+    <div class="footer-text">
+      Con todo mi amor te espero para compartir<br>el día más especial de mi vida.
+    </div>
+    <div class="divider-long"></div>
+    <div class="footer-date">1 5 · 0 8 · 2 0 2 5 &nbsp;·&nbsp; L I M A , P E R Ú</div>
+  </div>
+
+  <script>
+    function openInvitation() {
+      document.getElementById('splash').classList.add('hidden');
+    }
+
+    // Pétalos animados
+    const petalContainer = document.getElementById('petals');
+    for (let i = 0; i < 15; i++) {
+      const p = document.createElement('div');
+      p.className = 'petal';
+      p.textContent = ['🌸', '🌺', '💮', '🌷'][Math.floor(Math.random() * 4)];
+      p.style.left = Math.random() * 100 + 'vw';
+      p.style.animationDuration = (8 + Math.random() * 10) + 's';
+      p.style.animationDelay = (Math.random() * 10) + 's';
+      p.style.fontSize = (0.6 + Math.random() * 0.8) + 'rem';
+      petalContainer.appendChild(p);
+    }
+
+    // Countdown
+    const eventDate = new Date('2025-08-15T20:00:00');
+    function updateCountdown() {
+      const diff = eventDate - new Date();
+      if (diff <= 0) return;
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('days').textContent = String(d).padStart(2, '0');
+      document.getElementById('hours').textContent = String(h).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+
+    // Fade in
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.15 });
+    fadeEls.forEach(el => obs.observe(el));
+
+    function sendMessage() { document.getElementById('msgSuccess').style.display = 'block'; }
+    function sendRSVP() { document.getElementById('rsvpSuccess').style.display = 'block'; }
+  </script>
+</body>
+
+</html>
